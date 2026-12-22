@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>INFINITY | WhatsApp Bot</title><style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#050914;
+    color:white;
+    overflow-x:hidden;
+}
+
+:root{
+    --blue:#00b7ff;
+    --dark:#050914;
+    --card:#0b1628;
+}
+
+header{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#050914ee;
+    border-bottom:1px solid #008cff35;
+    position:sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    color:var(--blue);
+    letter-spacing:3px;
+    text-shadow:0 0 15px var(--blue);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:13px;
+    transition:.3s;
+}
+
+nav a:hover{color:var(--blue);}
+
+.hero{
+    min-height:520px;
+    padding:100px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+    radial-gradient(ellipse at center,#004a7b45,transparent 65%);
+}
+
+.hero-content{
+    max-width:750px;
+    animation:appear 1s ease;
+}
+
+.badge{
+    display:inline-block;
+    border:1px solid var(--blue);
+    color:var(--blue);
+    padding:9px 18px;
+    border-radius:30px;
+    margin-bottom:25px;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.hero h1{
+    font-size:clamp(45px,10vw,85px);
+    letter-spacing:8px;
+    color:white;
+    text-shadow:0 0 25px #008cff;
+}
+
+.hero h1 span{color:var(--blue);}
+
+.hero p{
+    color:#b8c9db;
+    font-size:16px;
+    line-height:1.8;
+    margin:20px 0;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 28px;
+    border-radius:10px;
+    background:var(--blue);
+    color:#00101d;
+    font-weight:900;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 0 20px #009dff70;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 35px var(--blue);
+}
+
+section{
+    padding:75px 8%;
+}
+
+.title{
+    text-align:center;
+    color:var(--blue);
+    font-size:29px;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#a9b8ca;
+    line-height:1.7;
+    margin:0 auto 40px;
+    max-width:650px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:linear-gradient(145deg,#101e34,#08101e);
+    border:1px solid #008cff50;
+    border-radius:16px;
+    padding:25px;
+    transition:.35s;
+    box-shadow:0 0 15px #008cff10;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    border-color:var(--blue);
+    box-shadow:0 0 25px #008cff30;
+}
+
+.icon{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:var(--blue);
+    margin-bottom:15px;
+}
+
+.card p,.card li{
+    color:#bdcbdc;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.card ul{
+    list-style:none;
+}
+
+.card li::before{
+    content:"✔ ";
+    color:var(--blue);
+}
+
+.contact-box{
+    max-width:650px;
+    margin:auto;
+    text-align:center;
+    padding:40px 25px;
+    background:linear-gradient(145deg,#10243e,#07101e);
+    border:1px solid var(--blue);
+    border-radius:20px;
+    box-shadow:0 0 25px #008cff20;
+}
+
+.contact-box p{
+    color:#bdcbdc;
+    line-height:1.8;
+    margin:20px 0;
+}
+
+.plans{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+}
+
+.plan{
+    background:linear-gradient(145deg,#0d2038,#080e1b);
+    border:1px solid #007dca;
+    border-radius:15px;
+    padding:25px 15px;
+    text-align:center;
+    transition:.3s;
+}
+
+.plan:hover{
+    transform:translateY(-7px) scale(1.02);
+    border-color:#00c8ff;
+    box-shadow:0 0 25px #009dff40;
+}
+
+.plan h3{
+    color:#a9c9e5;
+    font-size:15px;
+}
+
+.price{
+    color:var(--blue);
+    font-size:35px;
+    font-weight:900;
+    margin:15px 0;
+    text-shadow:0 0 15px #008cff70;
+}
+
+.duration{
+    color:#b7c8dc;
+    margin-bottom:20px;
+}
+
+.plan button{
+    width:100%;
+    padding:12px;
+    background:transparent;
+    border:1px solid var(--blue);
+    color:var(--blue);
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.plan button:hover{
+    background:var(--blue);
+    color:#00101d;
+    box-shadow:0 0 20px var(--blue);
+}
+
+.popular{
+    border:2px solid var(--blue);
+    position:relative;
+}
+
+.popular::before{
+    content:"POPULAR";
+    position:absolute;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--blue);
+    color:#00101d;
+    font-size:10px;
+    font-weight:bold;
+    padding:5px 13px;
+    border-radius:20px;
+}
+
+footer{
+    text-align:center;
+    padding:35px 15px;
+    border-top:1px solid #008cff40;
+    background:#030711;
+}
+
+footer h2{
+    color:var(--blue);
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+footer p{
+    color:#8fa3b9;
+    font-size:13px;
+    margin:8px;
+}
+
+footer .hashtags{
+    color:var(--blue);
+    margin-bottom:20px;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all .8s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(25px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:600px){
+    header{padding:17px 5%;}
+    nav a{margin-left:9px;font-size:11px;}
+    .logo{font-size:21px;}
+    section{padding:60px 6%;}
+    .hero{min-height:450px;}
+}
+</style></head><body><header>
+    <div class="logo">∞ INFINITY</div>
+    <nav>
+        <a href="#inicio">INÍCIO</a>
+        <a href="#sobre">SOBRE</a>
+        <a href="#planos">PLANOS</a>
+    </nav>
+</header><!-- APRESENTAÇÃO --><div class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="badge">⚡ NEXT GENERATION WHATSAPP BOT</div>    <h1>INFI<span>NITY</span></h1>
+
+    <p>
+        👋 Olá meu caro usuário! ✅<br>
+        Seja bem-vindo ao site oficial INFINITY.
+    </p>
+
+    <a href="#sobre" class="btn">EXPLORAR INFINITY 🚀</a>
+</div>
+
+</div><!-- SOBRE --><section id="sobre" class="reveal">
+    <h2 class="title">🚀 Para que serve o site?</h2><p class="subtitle">
+    O INFINITY é um site criado para ajudar utilizadores a melhorar
+    a experiência nos seus grupos de WhatsApp através de um bot
+    automático com várias funcionalidades.
+</p>
+
+<div class="cards">
+
+    <div class="card">
+        <div class="icon">🤖</div>
+        <h3>PROTEÇÃO DE GRUPOS</h3>
+        <ul>
+            <li>Proteção contra links.</li>
+            <li>Sistema de antispam.</li>
+            <li>Controlo de mensagens.</li>
+            <li>Moderação automática.</li>
+            <li>Administração inteligente.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="icon">💰</div>
+        <h3>VENDAS AUTOMÁTICAS</h3>
+        <ul>
+            <li>Divulgação do teu negócio.</li>
+            <li>Automatização de atendimento.</li>
+            <li>Comunicação com clientes.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎵</div>
+        <h3>DOWNLOADS E DIVERSÃO</h3>
+        <ul>
+            <li>Criar stickers.</li>
+            <li>Baixar músicas.</li>
+            <li>Baixar vídeos.</li>
+            <li>Entretenimento.</li>
+            <li>Várias outras funcionalidades.</li>
+        </ul>
+    </div>
+
+</div>
+
+</section><!-- CONTACTO --><section class="reveal">
+    <h2 class="title">🤖 Como posso conseguir este bot?</h2><div class="contact-box">
+    <div class="icon">👑</div>
+
+    <h2>QUERES TER O INFINITY?</h2>
+
+    <p>
+        Queres ter o INFINITY no teu grupo de WhatsApp?
+        Contacta o proprietário para obter informações
+        e ativar o bot.
+    </p>
+
+    <a class="btn"
+       href="https://wa.me/258845023319?text=Ol%C3%A1%21%20Quero%20obter%20informa%C3%A7%C3%B5es%20sobre%20o%20INFINITY%20BOT."
+       target="_blank">
+       👑 CONTACTE O DONO
+    </a>
+</div>
+
+</section><!-- PLANOS --><section id="planos" class="reveal"><h2 class="title">💎 PLANOS DE ALUGUER INFINITY</h2>
+
+<p class="subtitle">
+    Escolhe o teu plano e aproveita todas as funcionalidades
+    do nosso bot automático!
+</p>
+
+<div class="plans">
+
+    <div class="plan">
+        <h3>PLANO START</h3>
+        <div class="price">20MT</div>
+        <p class="duration">⏳ 4 dias</p>
+        <button onclick="pagar(20,4)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan">
+        <h3>PLANO BASIC</h3>
+        <div class="price">40MT</div>
+        <p class="duration">⏳ 8 dias</p>
+        <button onclick="pagar(40,8)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan">
+        <h3>PLANO SILVER</h3>
+        <div class="price">60MT</div>
+        <p class="duration">⏳ 12 dias</p>
+        <button onclick="pagar(60,12)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan">
+        <h3>PLANO GOLD</h3>
+        <div class="price">80MT</div>
+        <p class="duration">⏳ 16 dias</p>
+        <button onclick="pagar(80,16)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan">
+        <h3>PLANO PREMIUM</h3>
+        <div class="price">100MT</div>
+        <p class="duration">⏳ 20 dias</p>
+        <button onclick="pagar(100,20)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan">
+        <h3>PLANO PRO</h3>
+        <div class="price">120MT</div>
+        <p class="duration">⏳ 24 dias</p>
+        <button onclick="pagar(120,24)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan">
+        <h3>PLANO ELITE</h3>
+        <div class="price">140MT</div>
+        <p class="duration">⏳ 28 dias</p>
+        <button onclick="pagar(140,28)">💳 PAGAR 🤖</button>
+    </div>
+
+    <div class="plan popular">
+        <h3>PLANO INFINITY</h3>
+        <div class="price">150MT</div>
+        <p class="duration">⏳ 30 dias</p>
+        <button onclick="pagar(150,30)">💳 PAGAR 🤖</button>
+    </div>
+
+</div>
+
+</section><!-- RODAPÉ --><footer>
+    <h2>🤖 INFINITY BOT</h2><p class="hashtags">#INFINITY #AUTOMATICO</p>
+
+<p>© 2026 - Todos os direitos reservados.</p>
+
+<p>POWERED BY INFINITY TECHNOLOGY ⚡</p>
+
+</footer><script>
+
+// PAGAMENTOS WHATSAPP
+
+function pagar(valor,dias){
+
+    const numero = "258845023319";
+
+    const mensagem =
+    `Olá quero pagar o aluguel de ${valor}MT referente a ${dias} dias.`;
+
+    const link =
+    "https://wa.me/" + numero +
+    "?text=" + encodeURIComponent(mensagem);
+
+    window.open(link,"_blank");
+}
+
+// ANIMAÇÃO AO DESLIZAR
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+        }
+
+    });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+    observer.observe(element);
+});
+
+</script></body>
+</html>
